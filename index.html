@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Pill Box Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="auth-screen active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-pills"></i>
+                        <h1>Smart Pill Box</h1>
+                    </div>
+                    <p>Please login to continue</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-auth-type="patient">Patient Login</div>
+                    <div class="auth-tab" data-auth-type="doctor">Doctor Login</div>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="registerScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-pills"></i>
+                        <h1>Smart Pill Box</h1>
+                    </div>
+                    <p>Create your account</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-auth-type="patient">Patient Registration</div>
+                    <div class="auth-tab" data-auth-type="doctor">Doctor Registration</div>
+                </div>
+
+                <form id="registerForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regName">Full Name</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regAge">Age</label>
+                            <input type="number" id="regAge" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Confirm Password</label>
+                            <input type="password" id="regConfirmPassword" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Phone Number</label>
+                        <input type="tel" id="regPhone" required>
+                    </div>
+                    <div class="form-group" id="doctorIdGroup" style="display: none;">
+                        <label for="regDoctorId">Doctor ID (Optional)</label>
+                        <input type="text" id="regDoctorId">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="appScreen" class="app-screen">
+        <!-- Header Section -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-pills"></i>
+                        <h1>Smart Pill Box</h1>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <span id="userInitial">U</span>
+                        </div>
+                        <div class="user-details">
+                            <span id="userName">User Name</span>
+                            <span id="userRole">Role</span>
+                        </div>
+                        <button id="logoutBtn" class="btn btn-outline">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-menu">
+                    <!-- Doctor Menu -->
+                    <li class="nav-item" id="doctorNavItem" style="display: none;">
+                        <a href="#" class="nav-link" data-section="doctor">
+                            <i class="fas fa-user-md"></i>
+                            <span>Doctor Dashboard</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#" data-subsection="patient-management" class="active">Patient Management</a></li>
+                            <li><a href="#" data-subsection="reminder-management">Set Reminders</a></li>
+                            <li><a href="#" data-subsection="medication-management">Medication Management</a></li>
+                            <li><a href="#" data-subsection="reports">Reports & Analytics</a></li>
+                            <li><a href="#" data-subsection="doctor-profile">My Profile</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Patient Menu -->
+                    <li class="nav-item" id="patientNavItem" style="display: none;">
+                        <a href="#" class="nav-link" data-section="patient">
+                            <i class="fas fa-user-injured"></i>
+                            <span>Patient Dashboard</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#" data-subsection="my-medications" class="active">My Medications</a></li>
+                            <li><a href="#" data-subsection="reminder-view">My Reminders</a></li>
+                            <li><a href="#" data-subsection="pillbox-view">My Pill Box</a></li>
+                            <li><a href="#" data-subsection="profile">My Profile</a></li>
+                            <li><a href="#" data-subsection="medical-history">Medical History</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Pill Box Menu (Visible to both) -->
+                    <li class="nav-item" id="pillboxNavItem">
+                        <a href="#" class="nav-link" data-section="pillbox">
+                            <i class="fas fa-pills"></i>
+                            <span>Pill Box Management</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#" data-subsection="pillbox-setup">Pill Box Setup</a></li>
+                            <li><a href="#" data-subsection="compartment-config">Compartment Configuration</a></li>
+                            <li><a href="#" data-subsection="pillbox-status">Pill Box Status</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Voice Assistant Menu (Visible to both) -->
+                    <li class="nav-item" id="voiceNavItem">
+                        <a href="#" class="nav-link" data-section="voice">
+                            <i class="fas fa-microphone"></i>
+                            <span>Voice Assistant</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#" data-subsection="voice-commands">Voice Commands</a></li>
+                            <li><a href="#" data-subsection="voice-settings">Voice Settings</a></li>
+                            <li><a href="#" data-subsection="assistant-log">Assistant Log</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Settings Menu (Visible to both) -->
+                    <li class="nav-item" id="settingsNavItem">
+                        <a href="#" class="nav-link" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#" data-subsection="account-settings">Account Settings</a></li>
+                            <li><a href="#" data-subsection="notification-settings">Notifications</a></li>
+                            <li><a href="#" data-subsection="privacy-settings">Privacy</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Dashboard Content -->
+            <div id="dashboardContent">
+                <!-- Content will be loaded here by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Reminder Modal -->
+        <div id="reminderModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Medication Reminder</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="reminder-alert">
+                        <i class="fas fa-bell"></i>
+                        <h4>Time to take your medication!</h4>
+                        <p id="reminderDetails">Please take your prescribed medication now.</p>
+                        <div class="reminder-actions">
+                            <button class="btn btn-warning" id="snoozeReminder">
+                                <i class="fas fa-clock"></i> Snooze (10 min)
+                            </button>
+                            <button class="btn btn-success" id="confirmReminder">
+                                <i class="fas fa-check"></i> Taken
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
